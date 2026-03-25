@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Generator - Sequence Diagram</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: #1a1a1a;
+            color: #ffffff;
+            padding: 40px;
+            text-align: center;
+            border-bottom: 3px solid #000000;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .header .subtitle {
+            font-size: 0.95em;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+        
+        .content {
+            padding: 40px;
+            overflow-x: auto;
+        }
+        
+        .mermaid-wrapper {
+            background: #ffffff;
+            border: 2px solid #000000;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        
+        .mermaid {
+            display: flex;
+            justify-content: center;
+        }
+        
+        .info-section {
+            background: #f9f9f9;
+            padding: 30px;
+            border-left: 4px solid #000000;
+            margin-top: 40px;
+            border-radius: 8px;
+        }
+        
+        .info-section h2 {
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #000000;
+            padding-bottom: 10px;
+        }
+        
+        .flow-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .step-card {
+            background: #ffffff;
+            border: 2px solid #000000;
+            border-radius: 8px;
+            padding: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .step-number {
+            display: inline-block;
+            background: #1a1a1a;
+            color: #ffffff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        
+        .step-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+        
+        .step-description {
+            font-size: 0.95em;
+            color: #555555;
+            line-height: 1.6;
+        }
+        
+        .participants-section {
+            background: #f9f9f9;
+            padding: 30px;
+            margin-top: 40px;
+            border-radius: 8px;
+            border: 2px dashed #000000;
+        }
+        
+        .participants-section h2 {
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #000000;
+            padding-bottom: 10px;
+        }
+        
+        .participants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .participant-card {
+            background: #ffffff;
+            border: 2px solid #000000;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .participant-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .participant-name {
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .participant-role {
+            font-size: 0.9em;
+            color: #666666;
+        }
+        
+        .legend {
+            background: #f0f0f0;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 40px;
+            border: 2px solid #000000;
+        }
+        
+        .legend h2 {
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            border-bottom: 2px solid #000000;
+            padding-bottom: 10px;
+        }
+        
+        .legend-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .legend-item {
+            background: #ffffff;
+            padding: 15px;
+            border-left: 4px solid #000000;
+            border-radius: 4px;
+        }
+        
+        .legend-item strong {
+            color: #1a1a1a;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .legend-item em {
+            color: #666666;
+            font-size: 0.95em;
+        }
+        
+        .footer {
+            background: #1a1a1a;
+            color: #ffffff;
+            padding: 30px;
+            text-align: center;
+            border-top: 3px solid #000000;
+        }
+        
+        .footer p {
+            margin: 5px 0;
+        }
+        
+        .config-info {
+            background: #e8e8e8;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            border-left: 3px solid #000000;
+        }
+        
+        .config-info code {
+            color: #1a1a1a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Portfolio Generator</h1>
+            <p>Sequence Diagram - Complete User Flow</p>
+            <div class="subtitle">Black & White Theme | Mermaid.js</div>
+        </div>
+        
+        <div class="content">
+            <div class="mermaid-wrapper">
+                <div class="mermaid">
+%%{init: {'theme': 'base', 'primaryColor': '#ffffff', 'primaryBorderColor': '#000000', 'lineColor': '#000000', 'secondaryColor': '#f5f5f5', 'tertiaryColor': '#ffffff'}}%%
+sequenceDiagram
+    participant User as User/Client
+    participant Frontend as Frontend App
+    participant Backend as Backend API
+    participant Database as Database
+    participant FileStorage as File Storage
+
+    User->>Frontend: 1. Opens Portfolio Generator
+    activate Frontend
+    Frontend->>Frontend: Load Home Page
+    Frontend-->>User: Display Login/Register Form
+    deactivate Frontend
+
+    User->>Frontend: 2. Enter Credentials & Register
+    activate Frontend
+    Frontend->>Backend: POST /api/auth/register
+    activate Backend
+    Backend->>Database: Hash password & Insert User
+    activate Database
+    Database-->>Backend: User ID created
+    deactivate Database
+    Backend-->>Frontend: Return Auth Token & User ID
+    deactivate Backend
+    Frontend-->>User: Redirect to Dashboard
+    deactivate Frontend
+
+    User->>Frontend: 3. Navigate to Portfolio Editor
+    activate Frontend
+    Frontend->>Backend: GET /api/portfolio/:userId
+    activate Backend
+    Backend->>Database: Fetch Portfolio Data
+    activate Database
+    Database-->>Backend: Portfolio details
+    deactivate Database
+    Backend-->>Frontend: Return Portfolio JSON
+    deactivate Backend
+    Frontend->>Frontend: Render Portfolio Form
+    Frontend-->>User: Display Editable Portfolio Form
+    deactivate Frontend
+
+    User->>Frontend: 4. Fill Portfolio Information
+    activate Frontend
+    Frontend->>Frontend: Validate Form Input
+    Frontend-->>User: Show Real-time Validation
+    deactivate Frontend
+
+    User->>Frontend: 5. Click Save Portfolio
+    activate Frontend
+    Frontend->>Backend: PUT /api/portfolio/:userId
+    activate Backend
+    Backend->>Database: Update PortfolioData
+    activate Database
+    Database-->>Backend: Update Confirmation
+    deactivate Database
+    Backend-->>Frontend: Success Response
+    deactivate Backend
+    Frontend-->>User: Show Success Message
+    deactivate Frontend
+
+    User->>Frontend: 6. Add Project Details
+    activate Frontend
+    Frontend->>Frontend: Open Project Form
+    Frontend-->>User: Display Project Input Form
+    deactivate Frontend
+
+    User->>Frontend: 7. Submit Project
+    activate Frontend
+    Frontend->>Backend: POST /api/projects
+    activate Backend
+    Backend->>Database: Insert Project Record
+    activate Database
+    Database-->>Backend: Project ID
+    deactivate Database
+    Backend-->>Frontend: Project Created (ID & timestamp)
+    deactivate Backend
+    Frontend->>Frontend: Add Project to List
+    Frontend-->>User: Show Confirmation
+    deactivate Frontend
+
+    User->>Frontend: 8. Upload Project Images
+    activate Frontend
+    Frontend->>Frontend: Compress Images
+    Frontend->>FileStorage: Upload Images (multipart)
+    activate FileStorage
+    FileStorage-->>Frontend: Image URLs
+    deactivate FileStorage
+    Frontend->>Backend: POST /api/projects/:projectId/images
+    activate Backend
+    Backend->>Database: Store Image URLs
+    activate Database
+    Database-->>Backend: Confirmation
+    deactivate Database
+    Backend-->>Frontend: Success
+    deactivate Backend
+    Frontend-->>User: Images Uploaded
+    deactivate Frontend
+
+    User->>Frontend: 9. Add Skills & Education
+    activate Frontend
+    Frontend->>Backend: POST /api/skills + POST /api/education
+    activate Backend
+    Backend->>Database: Insert Skills & Education Records
+    activate Database
+    Database-->>Backend: Records Created
+    deactivate Database
+    Backend-->>Frontend: Success Response
+    deactivate Backend
+    Frontend-->>User: Skills & Education Added
+    deactivate Frontend
+
+    User->>Frontend: 10. Preview Portfolio
+    activate Frontend
+    Frontend->>Frontend: Compile All Data
+    Frontend->>Frontend: Render Portfolio Template
+    Frontend-->>User: Display Portfolio Preview
+    deactivate Frontend
+
+    User->>Frontend: 11. Publish Portfolio
+    activate Frontend
+    Frontend->>Backend: PUT /api/portfolio/:userId/publish
+    activate Backend
+    Backend->>Database: Set Portfolio Status to Published
+    activate Database
+    Database-->>Backend: Confirmation
+    deactivate Database
+    Backend->>FileStorage: Generate Portfolio URL
+    activate FileStorage
+    FileStorage-->>Backend: Public URL
+    deactivate FileStorage
+    Backend-->>Frontend: Return Public URL
+    deactivate Backend
+    Frontend-->>User: Display Share Link
+    deactivate Frontend
+
+    User->>Frontend: 12. Share Portfolio
+    activate Frontend
+    Frontend-->>User: Copy Link to Clipboard / Share Options
+    deactivate Frontend
+
+    rect rgb(200, 200, 200)
+    User->>Frontend: 13. View Public Portfolio
+    activate Frontend
+    Frontend->>Backend: GET /api/portfolio/public/:username
+    activate Backend
+    Backend->>Database: Fetch Published Portfolio
+    activate Database
+    Database-->>Backend: Portfolio Data
+    deactivate Database
+    Backend-->>Frontend: Return Portfolio Data
+    deactivate Backend
+    Frontend->>Frontend: Render Public Template
+    Frontend-->>User: Display Beautiful Portfolio
+    deactivate Frontend
+    end
+                </div>
+            </div>
+            
+            <div class="participants-section">
+                <h2>👥 Participants in the Sequence</h2>
+                <div class="participants-grid">
+                    <div class="participant-card">
+                        <div class="participant-icon">👤</div>
+                        <div class="participant-name">User/Client</div>
+                        <div class="participant-role">End user interacting with the application</div>
+                    </div>
+                    <div class="participant-card">
+                        <div class="participant-icon">🖥️</div>
+                        <div class="participant-name">Frontend App</div>
+                        <div class="participant-role">React/Vue UI handling user interactions</div>
+                    </div>
+                    <div class="participant-card">
+                        <div class="participant-icon">⚙️</div>
+                        <div class="participant-name">Backend API</div>
+                        <div class="participant-role">Node.js/Express business logic</div>
+                    </div>
+                    <div class="participant-card">
+                        <div class="participant-icon">🗄️</div>
+                        <div class="participant-name">Database</div>
+                        <div class="participant-role">PostgreSQL/MongoDB data persistence</div>
+                    </div>
+                    <div class="participant-card">
+                        <div class="participant-icon">☁️</div>
+                        <div class="participant-name">File Storage</div>
+                        <div class="participant-role">AWS S3/Cloud storage for images</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h2>📋 User Journey Steps</h2>
+                <div class="flow-steps">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Application Launch</div>
+                        <div class="step-description">User opens the Portfolio Generator app and views the login/registration interface.</div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-title">User Registration</div>
+                        <div class="step-description">User enters credentials, backend secures password and creates user account.</div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-title">Portfolio Access</div>
+                        <div class="step-description">Frontend fetches existing portfolio data from backend and displays edit form.</div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <div class="step-title">Form Validation</div>
+                        <div class="step-description">Real-time validation occurs as user fills in portfolio information.</div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">5</div>
+                        <div class="step-title">Save Portfolio</div>
+                        <div class="step-description">User submits form; backend updates portfolio data in database.</div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">6</div>
+                        <div class="step-title">Project Entry</div>
+                        <div class="step-description">User opens project form to add project details and descriptions.</div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">7</div>
+                        <div class="step-title">Submit Project</div>
+                        <div class="step-description">Backend creates new project record and returns project ID and timestamp.</div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">8</div>
+                        <div class="step-title">Image Upload</div>
+                        <div class="step-description">User uploads images; frontend compresses them and stores in file storage.</div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">9</div>
+                        <div class="step-title">Skills & Education</div>
+                        <div class="step-description">User adds skills and educational background; backend stores records.</div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">10</div>
+                        <div class="step-title">Portfolio Preview</div>
+                        <div class="step-description">Frontend compiles all data and displays complete portfolio preview.</div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">11</div>
+                        <div class="step-title">Publish Portfolio</div>
+                        <div class="step-description">Backend marks portfolio as published and generates public URL.</div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">12</div>
+                        <div class="step-title">Share Portfolio</div>
+                        <div class="step-description">User gets shareable link for their public portfolio.</div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">13</div>
+                        <div class="step-title">Public View</div>
+                        <div class="step-description">Anyone can view the published portfolio without authentication.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="legend">
+                <h2>📖 Legend & Key Concepts</h2>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <strong>→ (Solid Arrow)</strong>
+                        <em>Synchronous request/call from one actor to another</em>
+                    </div>
+                    <div class="legend-item">
+                        <strong>--→ (Dashed Arrow)</strong>
+                        <em>Response or return value being sent back</em>
+                    </div>
+                    <div class="legend-item">
+                        <strong>activate/deactivate</strong>
+                        <em>Shows when a component is actively processing</em>
+                    </div>
+                    <div class="legend-item">
+                        <strong>rect (Rectangle)</strong>
+                        <em>Highlights a specific section of the sequence</em>
+                    </div>
+                    <div class="legend-item">
+                        <strong>POST/PUT/GET</strong>
+                        <em>HTTP methods used in API communication</em>
+                    </div>
+                    <div class="legend-item">
+                        <strong>:userId/:projectId</strong>
+                        <em>Dynamic URL parameters for specific resources</em>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="config-info">
+                <strong>🎨 Mermaid Configuration Used:</strong><br>
+                <code>
+                    theme: 'base'<br>
+                    primaryColor: '#ffffff'<br>
+                    primaryBorderColor: '#000000'<br>
+                    lineColor: '#000000'<br>
+                    secondaryColor: '#f5f5f5'<br>
+                    tertiaryColor: '#ffffff'
+                </code>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><strong>Portfolio Generator - Sequence Diagram</strong></p>
+            <p>Black & White Theme | Built with Mermaid.js</p>
+            <p>© 2024 - Complete user workflow visualization</p>
+        </div>
+    </div>
+</body>
+</html>
